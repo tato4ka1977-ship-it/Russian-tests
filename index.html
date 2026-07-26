@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <title>Rusça Sıfat Ekleri Testi</title>
+
+  <style>
+    :root {
+      --background: #fff8ed;
+      --background-secondary: #f8ead5;
+      --card: #ffffff;
+      --primary: #8b3a3a;
+      --primary-dark: #672929;
+      --accent: #e8a83e;
+      --accent-light: #fff0c9;
+      --text: #302723;
+      --muted: #716560;
+      --border: #ead9c8;
+      --success: #2f855a;
+      --success-light: #e8f7ee;
+      --error: #b45353;
+      --error-light: #fff0f0;
+      --shadow: 0 18px 45px rgba(93, 55, 36, 0.14);
+      --radius-large: 28px;
+      --radius-medium: 17px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 22px;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+      background:
+        radial-gradient(
+          circle at 15% 20%,
+          rgba(232, 168, 62, 0.16),
+          transparent 26%
+        ),
+        radial-gradient(
+          circle at 85% 80%,
+          rgba(139, 58, 58, 0.12),
+          transparent 28%
+        ),
+        linear-gradient(
+          135deg,
+          var(--background),
+          var(--background-secondary)
+        );
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: none;
+    }
+
+    .app {
+      position: relative;
+      width: min(920px, 100%);
+    }
+
+    .decorative-shape {
+      position: fixed;
+      z-index: -1;
+      border-radius: 50%;
+      opacity: 0.45;
+      filter: blur(1px);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .shape-one {
+      top: 7%;
+      left: 5%;
+      width: 90px;
+      height: 90px;
+      background: rgba(232, 168, 62, 0.25);
+    }
+
+    .shape-two {
+      right: 6%;
+      bottom: 8%;
+      width: 125px;
+      height: 125px;
+      background: rgba(139, 58, 58, 0.17);
+      animation-delay: 1.4s;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 560px;
+      padding: clamp(25px, 5vw, 55px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: var(--radius-large);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow);
+      animation: cardAppear 0.45s ease;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeSlide 0.45s ease;
+    }
+
+    .start-screen,
+    .result-screen {
+      text-align: center;
+    }
+
+    .hero-icon,
+    .result-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 92px;
+      height: 92px;
+      margin-bottom: 18px;
+      border-radius: 28px;
+      background: var(--accent-light);
+      font-size: 50px;
+      box-shadow: 0 10px 24px rgba(232, 168, 62, 0.2);
+      animation: gentleBounce 2.8s ease-in-out infinite;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      color: var(--primary);
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.13;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      color: var(--primary);
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-size: clamp(20px, 3vw, 25px);
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: clamp(17px, 2.4vw, 21px);
+      line-height: 1.55;
+    }
+
+    .test-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      max-width: 650px;
+      margin: 28px auto 34px;
+      text-align: left;
+    }
+
+    .detail-item {
+      padding: 15px 17px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-medium);
+      background: #fffaf3;
+    }
+
+    .detail-label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .detail-value {
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .primary-button,
+    .secondary-button {
+      min-height: 55px;
+      padding: 14px 27px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 18px;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .primary-button {
+      color: #ffffff;
+      background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-dark)
+      );
+      box-shadow: 0 10px 22px rgba(103, 41, 41, 0.24);
+    }
+
+    .secondary-button {
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      background: #ffffff;
+    }
+
+    .primary-button:hover,
+    .secondary-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .primary-button:focus-visible,
+    .secondary-button:focus-visible,
+    .option-label:focus-within,
+    .text-answer:focus-visible {
+      outline: 4px solid rgba(232, 168, 62, 0.4);
+      outline-offset: 3px;
+    }
+
+    .primary-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.68;
+      transform: none;
+    }
+
+    .question-header {
+      margin-bottom: 28px;
+    }
+
+    .question-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 11px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 13px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f1e5d9;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--primary)
+      );
+      transition: width 0.45s ease;
+    }
+
+    .question-icon {
+      margin-bottom: 10px;
+      font-size: 34px;
+    }
+
+    .instruction {
+      margin-bottom: 12px;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .question-text {
+      margin-bottom: 25px;
+      padding: 21px;
+      border-left: 6px solid var(--accent);
+      border-radius: 0 var(--radius-medium) var(--radius-medium) 0;
+      background: #fff9ef;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 760;
+      line-height: 1.35;
+    }
+
+    .options {
+      display: grid;
+      gap: 13px;
+      margin-bottom: 23px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 60px;
+      padding: 14px 17px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-medium);
+      cursor: pointer;
+      background: #ffffff;
+      transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--accent);
+      background: #fffaf1;
+      transform: translateX(3px);
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: #fff5f1;
+      box-shadow: 0 0 0 3px rgba(139, 58, 58, 0.08);
+    }
+
+    .option-label.locked {
+      cursor: default;
+      opacity: 0.82;
+    }
+
+    .option-label input {
+      width: 21px;
+      height: 21px;
+      margin: 0;
+      accent-color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .option-text {
+      font-size: clamp(18px, 2.7vw, 23px);
+      font-weight: 700;
+    }
+
+    .text-answer {
+      width: 100%;
+      min-height: 60px;
+      margin-bottom: 23px;
+      padding: 14px 18px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-medium);
+      color: var(--text);
+      background: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .text-answer:focus {
+      border-color: var(--primary);
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .message {
+      min-height: 54px;
+      margin-top: 19px;
+      padding: 14px 17px;
+      border-radius: var(--radius-medium);
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(7px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+    }
+
+    .message.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .message.correct {
+      color: var(--success);
+      border: 1px solid #b9e1c9;
+      background: var(--success-light);
+    }
+
+    .message.incorrect {
+      color: var(--error);
+      border: 1px solid #efcaca;
+      background: var(--error-light);
+    }
+
+    .message.warning {
+      color: #815c11;
+      border: 1px solid #eed292;
+      background: #fff7df;
+    }
+
+    .result-summary {
+      width: min(430px, 100%);
+      margin: 25px auto;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: #fffaf3;
+    }
+
+    .score-line {
+      margin-bottom: 10px;
+      font-size: clamp(23px, 4vw, 32px);
+      font-weight: 850;
+    }
+
+    .percentage {
+      color: var(--primary);
+      font-size: clamp(42px, 8vw, 66px);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .result-meter {
+      height: 18px;
+      margin: 22px 0 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eadfd5;
+    }
+
+    .result-meter-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--success)
+      );
+      transition: width 0.9s ease;
+    }
+
+    .evaluation {
+      margin: 17px auto 27px;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(18px, 2.8vw, 22px);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 13px;
+    }
+
+    .review-heading {
+      margin-bottom: 8px;
+    }
+
+    .review-intro {
+      margin-bottom: 25px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 18px;
+      max-height: 480px;
+      margin: 24px 0;
+      padding-right: 5px;
+      overflow-y: auto;
+    }
+
+    .review-item {
+      padding: 20px;
+      border: 1px solid #efcdcd;
+      border-left: 6px solid var(--error);
+      border-radius: var(--radius-medium);
+      background: #fffafa;
+    }
+
+    .review-item h3 {
+      margin-bottom: 13px;
+      color: var(--error);
+    }
+
+    .review-row {
+      margin-bottom: 9px;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .review-label {
+      color: var(--primary);
+      font-weight: 850;
+    }
+
+    .translation-box {
+      margin-top: 13px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: #fff3d6;
+    }
+
+    .perfect-box {
+      margin: 30px 0;
+      padding: 25px;
+      border: 1px solid #b7dec5;
+      border-radius: var(--radius-medium);
+      color: var(--success);
+      background: var(--success-light);
+      text-align: center;
+      font-size: 21px;
+      font-weight: 850;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 100;
+      top: -20px;
+      width: 11px;
+      height: 18px;
+      border-radius: 3px;
+      pointer-events: none;
+      animation: confettiFall 2.5s linear forwards;
+    }
+
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(13px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentleBounce {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0) translateX(0);
+      }
+      50% {
+        transform: translateY(-13px) translateX(7px);
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translateY(-20px) rotate(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(105vh) rotate(720deg);
+      }
+    }
+
+    @media (max-width: 650px) {
+      body {
+        align-items: flex-start;
+        padding: 12px;
+      }
+
+      .card {
+        min-height: calc(100vh - 24px);
+        padding: 25px 18px;
+        border-radius: 22px;
+      }
+
+      .test-details {
+        grid-template-columns: 1fr;
+      }
+
+      .primary-button,
+      .secondary-button {
+        width: 100%;
+      }
+
+      .result-actions {
+        flex-direction: column;
+      }
+
+      .question-text {
+        padding: 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .confetti {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="decorative-shape shape-one" aria-hidden="true"></div>
+  <div class="decorative-shape shape-two" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="card">
+      <div id="startScreen" class="screen start-screen active">
+        <div class="hero-icon" aria-hidden="true">📚</div>
+
+        <h1>Rusça Sıfat Ekleri</h1>
+
+        <p class="subtitle">
+          İsimlerin cinsine ve sayısına göre doğru sıfat ekini seç.
+          Bilgilerini kontrol etmeye hazır mısın?
+        </p>
+
+        <div class="test-details">
+          <div class="detail-item">
+            <span class="detail-label">Ders</span>
+            <span class="detail-value">Yabancı dil olarak Rusça</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Seviye</span>
+            <span class="detail-value">Başlangıç — A1</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Konu</span>
+            <span class="detail-value">Sıfatların son ekleri</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Soru sayısı</span>
+            <span class="detail-value">10 soru</span>
+          </div>
+        </div>
+
+        <button
+          id="startButton"
+          class="primary-button"
+          type="button"
+        >
+          Teste Başla 🚀
+        </button>
+      </div>
+
+      <div id="questionScreen" class="screen">
+        <div class="question-header">
+          <div class="question-counter">
+            <span id="questionNumber">Soru 1 / 10</span>
+            <span id="progressPercent">0%</span>
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Test ilerlemesi"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="question-icon" aria-hidden="true">✏️</div>
+
+        <p id="instruction" class="instruction"></p>
+
+        <div id="questionText" class="question-text"></div>
+
+        <div id="answerArea"></div>
+
+        <div class="action-row">
+          <button
+            id="answerButton"
+            class="primary-button"
+            type="button"
+          >
+            Cevapla
+          </button>
+        </div>
+
+        <div
+          id="feedbackMessage"
+          class="message"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </div>
+
+      <div id="resultScreen" class="screen result-screen">
+        <div class="result-icon" aria-hidden="true">🏆</div>
+
+        <h2>Test Tamamlandı!</h2>
+
+        <div class="result-summary">
+          <div id="scoreLine" class="score-line"></div>
+          <div id="percentage" class="percentage"></div>
+
+          <div
+            class="result-meter"
+            role="progressbar"
+            aria-label="Test sonucu"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div
+              id="resultMeterFill"
+              class="result-meter-fill"
+            ></div>
+          </div>
+        </div>
+
+        <p id="evaluation" class="evaluation"></p>
+
+        <div class="result-actions">
+          <button
+            id="reviewButton"
+            class="secondary-button"
+            type="button"
+          >
+            Hataları Gör 🔍
+          </button>
+
+          <button
+            id="restartButton"
+            class="primary-button"
+            type="button"
+          >
+            Tekrar Çöz 🔄
+          </button>
+        </div>
+      </div>
+
+      <div id="reviewScreen" class="screen">
+        <h2 class="review-heading">Hata Açıklamaları 🔍</h2>
+
+        <p class="review-intro">
+          Yanlış cevapları, doğru biçimleri ve Türkçe açıklamaları incele.
+        </p>
+
+        <div id="reviewList" class="review-list"></div>
+
+        <div class="result-actions">
+          <button
+            id="backToResultButton"
+            class="secondary-button"
+            type="button"
+          >
+            Sonuca Dön
+          </button>
+
+          <button
+            id="reviewRestartButton"
+            class="primary-button"
+            type="button"
+          >
+            Tekrar Çöz 🔄
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const questions = [
+      {
+        type: "single",
+        instruction: "Doğru eki seçin.",
+        question: "Это хорош... книга.",
+        options: ["-ий", "-ая", "-ое", "-ие"],
+        correct: 1,
+        correctDisplay: "-ая → хорошая книга",
+        fullSentence: "Это хорошая книга.",
+        explanation:
+          "«Книга» dişil bir isimdir. Dişil isimlerle sıfat genellikle «-ая» eki alır: «хорошая книга».",
+        translation: "Bu iyi bir kitaptır."
+      },
+      {
+        type: "single",
+        instruction: "Doğru eki seçin.",
+        question: "Это бел... дом.",
+        options: ["-ая", "-ое", "-ый", "-ые"],
+        correct: 2,
+        correctDisplay: "-ый → белый дом",
+        fullSentence: "Это белый дом.",
+        explanation:
+          "«Дом» eril bir isimdir. Eril isimlerle burada «-ый» eki kullanılır: «белый дом».",
+        translation: "Bu beyaz bir evdir."
+      },
+      {
+        type: "single",
+        instruction: "Doğru eki seçin.",
+        question: "Это свеж... яблоко.",
+        options: ["-ий", "-ая", "-ее", "-ие"],
+        correct: 2,
+        correctDisplay: "-ее → свежее яблоко",
+        fullSentence: "Это свежее яблоко.",
+        explanation:
+          "«Яблоко» nötr bir isimdir. «Свежий» sıfatı nötr biçimde «свежее» olur.",
+        translation: "Bu taze bir elmadır."
+      },
+      {
+        type: "single",
+        instruction: "Doğru eki seçin.",
+        question: "Это красив... цветы.",
+        options: ["-ая", "-ый", "-ое", "-ые"],
+        correct: 3,
+        correctDisplay: "-ые → красивые цветы",
+        fullSentence: "Это красивые цветы.",
+        explanation:
+          "«Цветы» çoğul bir isimdir. Çoğul biçimde sıfat «-ые» eki alır: «красивые цветы».",
+        translation: "Bunlar güzel çiçeklerdir."
+      },
+      {
+        type: "text",
+        instruction: "Eksik eki yazın.",
+        question: "Это вкусн... суп.",
+        acceptedAnswers: ["ый", "-ый"],
+        correctDisplay: "-ый → вкусный суп",
+        fullSentence: "Это вкусный суп.",
+        explanation:
+          "«Суп» eril bir isimdir. Bu nedenle «вкусный» biçimi kullanılır.",
+        translation: "Bu lezzetli bir çorbadır."
+      },
+      {
+        type: "single",
+        instruction: "Doğru kelimeyi seçin.",
+        question: "Это нов... машина.",
+        options: ["новый", "новая", "новое", "новые"],
+        correct: 1,
+        correctDisplay: "новая → новая машина",
+        fullSentence: "Это новая машина.",
+        explanation:
+          "«Машина» dişil bir isimdir. Sıfatın doğru biçimi «новая»dır.",
+        translation: "Bu yeni bir arabadır."
+      },
+      {
+        type: "single",
+        instruction: "İfadenin doğru olup olmadığını seçin.",
+        question: "«Красивое море» — правильное сочетание.",
+        options: ["Верно", "Неверно"],
+        correct: 0,
+        correctDisplay: "Верно → красивое море",
+        fullSentence: "Это красивое море.",
+        explanation:
+          "«Море» nötr bir isimdir. Nötr biçimde sıfat «красивое» olur. Bu nedenle ifade doğrudur.",
+        translation: "Bu güzel bir denizdir."
+      },
+      {
+        type: "single",
+        instruction: "Doğru eki seçin.",
+        question: "Это маленьк... окно.",
+        options: ["-ий", "-ая", "-ое", "-ие"],
+        correct: 2,
+        correctDisplay: "-ое → маленькое окно",
+        fullSentence: "Это маленькое окно.",
+        explanation:
+          "«Окно» nötr bir isimdir. Sıfatın nötr biçimi «маленькое»dur.",
+        translation: "Bu küçük bir penceredir."
+      },
+      {
+        type: "single",
+        instruction: "Doğru eki seçin.",
+        question: "Это интересн... фильм.",
+        options: ["-ая", "-ое", "-ый", "-ые"],
+        correct: 2,
+        correctDisplay: "-ый → интересный фильм",
+        fullSentence: "Это интересный фильм.",
+        explanation:
+          "«Фильм» eril bir isimdir. Bu nedenle sıfat «интересный» biçiminde kullanılır.",
+        translation: "Bu ilginç bir filmdir."
+      },
+      {
+        type: "single",
+        instruction: "Doğru eki seçin.",
+        question: "Это вкусн... яблоки.",
+        options: ["-ое", "-ая", "-ый", "-ые"],
+        correct: 3,
+        correctDisplay: "-ые → вкусные яблоки",
+        fullSentence: "Это вкусные яблоки.",
+        explanation:
+          "«Яблоки» çoğul bir isimdir. Çoğul biçimde sıfat «вкусные» olur.",
+        translation: "Bunlar lezzetli elmalardır."
+      }
+    ];
+
+    const startScreen = document.getElementById("startScreen");
+    const questionScreen = document.getElementById("questionScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const reviewScreen = document.getElementById("reviewScreen");
+
+    const startButton = document.getElementById("startButton");
+    const answerButton = document.getElementById("answerButton");
+    const restartButton = document.getElementById("restartButton");
+    const reviewButton = document.getElementById("reviewButton");
+    const backToResultButton =
+      document.getElementById("backToResultButton");
+    const reviewRestartButton =
+      document.getElementById("reviewRestartButton");
+
+    const questionNumber = document.getElementById("questionNumber");
+    const progressPercent =
+      document.getElementById("progressPercent");
+    const progressBar = document.getElementById("progressBar");
+    const progressTrack =
+      document.querySelector(".progress-track");
+
+    const instruction = document.getElementById("instruction");
+    const questionText = document.getElementById("questionText");
+    const answerArea = document.getElementById("answerArea");
+    const feedbackMessage =
+      document.getElementById("feedbackMessage");
+
+    const scoreLine = document.getElementById("scoreLine");
+    const percentageElement =
+      document.getElementById("percentage");
+    const evaluation = document.getElementById("evaluation");
+    const resultMeterFill =
+      document.getElementById("resultMeterFill");
+    const resultMeter =
+      document.querySelector(".result-meter");
+    const reviewList = document.getElementById("reviewList");
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let mistakes = [];
+    let answers = [];
+    let answerLocked = false;
+
+    function showScreen(screen) {
+      [startScreen, questionScreen, resultScreen, reviewScreen]
+        .forEach((item) => item.classList.remove("active"));
+
+      screen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTest() {
+      resetState();
+      showScreen(questionScreen);
+      renderQuestion();
+    }
+
+    function resetState() {
+      currentQuestionIndex = 0;
+      score = 0;
+      mistakes = [];
+      answers = [];
+      answerLocked = false;
+      feedbackMessage.className = "message";
+      feedbackMessage.textContent = "";
+      resultMeterFill.style.width = "0%";
+    }
+
+    function renderQuestion() {
+      answerLocked = false;
+      answerButton.disabled = false;
+      feedbackMessage.className = "message";
+      feedbackMessage.textContent = "";
+
+      const question = questions[currentQuestionIndex];
+      const displayedNumber = currentQuestionIndex + 1;
+      const completedPercent = Math.round(
+        (currentQuestionIndex / questions.length) * 100
+      );
+
+      questionNumber.textContent =
+        `Soru ${displayedNumber} / ${questions.length}`;
+
+      progressPercent.textContent = `${completedPercent}%`;
+      progressBar.style.width = `${completedPercent}%`;
+      progressTrack.setAttribute(
+        "aria-valuenow",
+        String(completedPercent)
+      );
+
+      instruction.textContent = question.instruction;
+      questionText.textContent = question.question;
+      answerArea.innerHTML = "";
+
+      if (question.type === "single") {
+        renderSingleChoice(question);
+      }
+
+      if (question.type === "text") {
+        renderTextAnswer();
+      }
+
+      requestAnimationFrame(() => {
+        const firstInput = answerArea.querySelector("input");
+
+        if (firstInput) {
+          firstInput.focus();
+        }
+      });
+    }
+
+    function renderSingleChoice(question) {
+      const optionsContainer = document.createElement("div");
+      optionsContainer.className = "options";
+
+      question.options.forEach((option, index) => {
+        const label = document.createElement("label");
+        label.className = "option-label";
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "answer";
+        input.value = String(index);
+        input.setAttribute(
+          "aria-label",
+          `${index + 1}. seçenek: ${option}`
+        );
+
+        input.addEventListener("change", () => {
+          document
+            .querySelectorAll(".option-label")
+            .forEach((item) => item.classList.remove("selected"));
+
+          label.classList.add("selected");
+        });
+
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent =
+          `${String.fromCharCode(1040 + index)}. ${option}`;
+
+        label.appendChild(input);
+        label.appendChild(text);
+        optionsContainer.appendChild(label);
+      });
+
+      answerArea.appendChild(optionsContainer);
+    }
+
+    function renderTextAnswer() {
+      const input = document.createElement("input");
+      input.id = "textAnswer";
+      input.className = "text-answer";
+      input.type = "text";
+      input.autocomplete = "off";
+      input.placeholder = "Rusça eki yazın";
+      input.setAttribute("aria-label", "Eksik Rusça eki yazın");
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          submitAnswer();
+        }
+      });
+
+      answerArea.appendChild(input);
+    }
+
+    function normalizeText(value) {
+      return value
+        .trim()
+        .toLowerCase()
+        .replaceAll("ё", "е")
+        .replace(/\s+/g, " ");
+    }
+
+    function submitAnswer() {
+      if (answerLocked) {
+        return;
+      }
+
+      const question = questions[currentQuestionIndex];
+      let userAnswer;
+      let userAnswerDisplay;
+      let isCorrect = false;
+
+      if (question.type === "single") {
+        const selected =
+          document.querySelector('input[name="answer"]:checked');
+
+        if (!selected) {
+          showFeedback(
+            "Önce bir cevap seçin 😊",
+            "warning"
+          );
+          return;
+        }
+
+        userAnswer = Number(selected.value);
+        userAnswerDisplay = question.options[userAnswer];
+        isCorrect = userAnswer === question.correct;
+      }
+
+      if (question.type === "text") {
+        const textInput = document.getElementById("textAnswer");
+        const rawValue = textInput.value;
+
+        if (!rawValue.trim()) {
+          showFeedback(
+            "Önce cevabı yazın 😊",
+            "warning"
+          );
+          textInput.focus();
+          return;
+        }
+
+        userAnswer = normalizeText(rawValue);
+        userAnswerDisplay = rawValue.trim();
+
+        isCorrect = question.acceptedAnswers.some(
+          (accepted) =>
+            normalizeText(accepted) === userAnswer
+        );
+      }
+
+      answerLocked = true;
+      answerButton.disabled = true;
+      lockInputs();
+
+      answers.push({
+        questionIndex: currentQuestionIndex,
+        userAnswer: userAnswerDisplay,
+        correct: isCorrect
+      });
+
+      if (isCorrect) {
+        score += 1;
+        showFeedback(
+          getRandomCorrectMessage(),
+          "correct"
+        );
+      } else {
+        mistakes.push({
+          number: currentQuestionIndex + 1,
+          question: question.question,
+          userAnswer: userAnswerDisplay,
+          correctAnswer: question.correctDisplay,
+          fullSentence: question.fullSentence,
+          explanation: question.explanation,
+          translation: question.translation
+        });
+
+        showFeedback(
+          getRandomIncorrectMessage(),
+          "incorrect"
+        );
+      }
+
+      const nextProgress = Math.round(
+        ((currentQuestionIndex + 1) / questions.length) * 100
+      );
+
+      progressPercent.textContent = `${nextProgress}%`;
+      progressBar.style.width = `${nextProgress}%`;
+      progressTrack.setAttribute(
+        "aria-valuenow",
+        String(nextProgress)
+      );
+
+      window.setTimeout(() => {
+        if (currentQuestionIndex < questions.length - 1) {
+          currentQuestionIndex += 1;
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      }, 1100);
+    }
+
+    function lockInputs() {
+      answerArea
+        .querySelectorAll("input")
+        .forEach((input) => {
+          input.disabled = true;
+        });
+
+      answerArea
+        .querySelectorAll(".option-label")
+        .forEach((label) => {
+          label.classList.add("locked");
+        });
+    }
+
+    function showFeedback(text, type) {
+      feedbackMessage.textContent = text;
+      feedbackMessage.className = `message visible ${type}`;
+    }
+
+    function getRandomCorrectMessage() {
+      const messages = [
+        "Doğru! Harika gidiyorsun! 🎉",
+        "Çok iyi! Cevabın doğru! ⭐",
+        "Mükemmel! Devam edelim! 🚀",
+        "Doğru cevap! Tebrikler! 👏"
+      ];
+
+      return messages[
+        Math.floor(Math.random() * messages.length)
+      ];
+    }
+
+    function getRandomIncorrectMessage() {
+      const messages = [
+        "Neredeyse! Bu soruyu sonda inceleyeceğiz 🙂",
+        "Bu cevap tam doğru değil. Devam edelim! 💪",
+        "Sorun değil. Açıklamayı testin sonunda görebilirsin 🔍",
+        "Burada küçük bir hata var. Devam! 🚀"
+      ];
+
+      return messages[
+        Math.floor(Math.random() * messages.length)
+      ];
+    }
+
+    function showResults() {
+      showScreen(resultScreen);
+
+      const percentage = Math.round(
+        (score / questions.length) * 100
+      );
+
+      scoreLine.textContent =
+        `Doğru cevap: ${score} / ${questions.length}`;
+
+      percentageElement.textContent = `${percentage}%`;
+      evaluation.textContent = getEvaluation(percentage);
+
+      resultMeter.setAttribute(
+        "aria-valuenow",
+        String(percentage)
+      );
+
+      window.setTimeout(() => {
+        resultMeterFill.style.width = `${percentage}%`;
+      }, 100);
+
+      reviewButton.style.display =
+        mistakes.length > 0 ? "inline-block" : "inline-block";
+
+      createConfetti();
+    }
+
+    function getEvaluation(percentage) {
+      if (percentage >= 90) {
+        return "Mükemmel sonuç! Konuyu çok iyi biliyorsun! 🏆";
+      }
+
+      if (percentage >= 75) {
+        return "Çok iyi bir sonuç! Sadece birkaç noktayı tekrar etmen yeterli ⭐";
+      }
+
+      if (percentage >= 60) {
+        return "İyi bir başlangıç! Hataları incele ve bir kez daha dene 💪";
+      }
+
+      if (percentage >= 40) {
+        return "Bazı sorular zor geldi. Açıklamalar konuyu daha iyi anlamana yardımcı olacak 📚";
+      }
+
+      return "Bu konuyu biraz daha tekrar etmelisin. Açıklamaları incele ve testi yeniden çöz 🚀";
+    }
+
+    function showReview() {
+      showScreen(reviewScreen);
+      reviewList.innerHTML = "";
+
+      if (mistakes.length === 0) {
+        const perfectBox = document.createElement("div");
+        perfectBox.className = "perfect-box";
+        perfectBox.textContent =
+          "Bütün soruları doğru cevapladın! Hata açıklaması gerekli değil 🏆";
+
+        reviewList.appendChild(perfectBox);
+        return;
+      }
+
+      mistakes.forEach((mistake) => {
+        const item = document.createElement("article");
+        item.className = "review-item";
+
+        const heading = document.createElement("h3");
+        heading.textContent = `Soru ${mistake.number}`;
+
+        const questionRow = createReviewRow(
+          "Soru:",
+          mistake.question
+        );
+
+        const userAnswerRow = createReviewRow(
+          "Senin cevabın:",
+          mistake.userAnswer || "Cevap yok"
+        );
+
+        const correctAnswerRow = createReviewRow(
+          "Doğru cevap:",
+          mistake.correctAnswer
+        );
+
+        const sentenceRow = createReviewRow(
+          "Doğru cümle:",
+          mistake.fullSentence
+        );
+
+        const explanationRow = createReviewRow(
+          "Açıklama:",
+          mistake.explanation
+        );
+
+        const translationBox = document.createElement("div");
+        translationBox.className = "translation-box";
+
+        const translationLabel = document.createElement("span");
+        translationLabel.className = "review-label";
+        translationLabel.textContent = "Türkçe çeviri: ";
+
+        const translationText = document.createElement("span");
+        translationText.textContent = mistake.translation;
+
+        translationBox.appendChild(translationLabel);
+        translationBox.appendChild(translationText);
+
+        item.appendChild(heading);
+        item.appendChild(questionRow);
+        item.appendChild(userAnswerRow);
+        item.appendChild(correctAnswerRow);
+        item.appendChild(sentenceRow);
+        item.appendChild(explanationRow);
+        item.appendChild(translationBox);
+
+        reviewList.appendChild(item);
+      });
+    }
+
+    function createReviewRow(labelText, valueText) {
+      const row = document.createElement("div");
+      row.className = "review-row";
+
+      const label = document.createElement("span");
+      label.className = "review-label";
+      label.textContent = `${labelText} `;
+
+      const value = document.createElement("span");
+      value.textContent = valueText;
+
+      row.appendChild(label);
+      row.appendChild(value);
+
+      return row;
+    }
+
+    function restartTest() {
+      resetState();
+      showScreen(questionScreen);
+      renderQuestion();
+    }
+
+    function createConfetti() {
+      const colors = [
+        "#8b3a3a",
+        "#e8a83e",
+        "#2f855a",
+        "#4f73b8",
+        "#c65c8a"
+      ];
+
+      for (let index = 0; index < 45; index += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background =
+          colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay =
+          `${Math.random() * 0.75}s`;
+        piece.style.transform =
+          `rotate(${Math.random() * 360}deg)`;
+
+        document.body.appendChild(piece);
+
+        window.setTimeout(() => {
+          piece.remove();
+        }, 3400);
+      }
+    }
+
+    startButton.addEventListener("click", startTest);
+    answerButton.addEventListener("click", submitAnswer);
+    restartButton.addEventListener("click", restartTest);
+    reviewButton.addEventListener("click", showReview);
+    backToResultButton.addEventListener(
+      "click",
+      () => showScreen(resultScreen)
+    );
+    reviewRestartButton.addEventListener(
+      "click",
+      restartTest
+    );
+  </script>
+</body>
+</html>
